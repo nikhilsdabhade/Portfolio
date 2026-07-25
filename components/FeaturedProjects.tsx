@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Play } from "lucide-react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub,faNpm } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faNpm } from "@fortawesome/free-brands-svg-icons";
 
 interface Project {
   id: string;
@@ -21,7 +21,8 @@ interface Project {
     demo: string;
     npm: string;
   };
-  video: string;
+  webmSrc: string;
+  mp4Src?: string;
 }
 
 const projects: Project[] = [
@@ -46,7 +47,8 @@ const projects: Project[] = [
       npm: "https://www.npmjs.com/package/@parallelbytes/ingestx",
       demo: "https://ingestx.vercel.app/",
     },
-    video: "/IngestX_Demo.webm",
+    webmSrc: "/IngestX_Demo.webm",
+    mp4Src: "", // Add this later
   },
   {
     id: "react-virtualized-tree",
@@ -70,11 +72,18 @@ const projects: Project[] = [
       npm: "https://www.npmjs.com/package/@parallelbytes/react-virtualized-tree",
       demo: "https://virualized-tree-view.vercel.app/",
     },
-    video: "/React_Virtualized_Tree_Demo.webm",
+    webmSrc: "/React_Virtualized_Tree_Demo.webm",
+    mp4Src: "/React_Virtualized_Tree_Demo.mp4",
   },
 ];
 
-function DemoVideo({ src }: { src: string }) {
+function DemoVideo({
+  webmSrc,
+  mp4Src,
+}: {
+  webmSrc: string;
+  mp4Src?: string ;
+}) {
   return (
     <video
       autoPlay
@@ -85,7 +94,8 @@ function DemoVideo({ src }: { src: string }) {
       disablePictureInPicture
       controlsList="nodownload nofullscreen noremoteplayback"
     >
-      <source src={src} type="video/webm" />
+      <source src={webmSrc} type="video/webm" />
+      {mp4Src && <source src={mp4Src} type="video/mp4" />}
       Your browser does not support the video tag.
     </video>
   );
@@ -176,7 +186,7 @@ const FeaturedProjects = () => {
                       icon={faGithub}
                       className="w-[18px] h-[18px]"
                     />
-                  <span className="relative">
+                    <span className="relative">
                       Github
                       <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-emerald-500 transition-all group-hover:w-full" />
                     </span>
@@ -187,7 +197,7 @@ const FeaturedProjects = () => {
                     rel="noreferrer"
                     className="group flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
                   >
-                     <FontAwesomeIcon
+                    <FontAwesomeIcon
                       icon={faNpm}
                       className="w-[18px] h-[18px]"
                     />
@@ -244,7 +254,10 @@ const FeaturedProjects = () => {
                   </div>
 
                   <div className="relative aspect-video w-full bg-neutral-100 dark:bg-[#111] overflow-hidden">
-                    <DemoVideo src={project.video} />
+                    <DemoVideo
+                      webmSrc={project.webmSrc}
+                      mp4Src={project.mp4Src}
+                    />
                   </div>
                 </div>
               </motion.div>
